@@ -8,73 +8,74 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* 方針：宇宙の写真と、紙に刷った挨拶状。角は丸めず、罫線と余白と文字の大小で組む。動きは写真のゆっくりした移動と、曲線の上を進む衛星に集める。 */
+/* 方針：青く明るい地平線を主役に、すべてを画面の中央軸にそろえる。年表は地平線の弧の上を回る。見出しは細いゴシック。 */
 :root{
-  --space:#04060C; --deep:#0F1B3D; --navy:#1A3068; --blue:#2563EB;
-  --gold:#C6A45C; --beni:#B8232B; --paper:#F3F4F6; --white:#FFFFFF; --ink:#16181D; --text:#3A4150; --mute:#6B7280; --rule:#C9CFDB;
+  --space:#04060C; --white:#FFFFFF; --soft:#C9D6F2; --mute:#93A3C6; --air:#6FA8FF; --gold:#E9C27A; --line:rgba(160,190,255,.28);
   --mincho:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;
   --sans:'Noto Sans JP','Hiragino Sans','Meiryo UI',Meiryo,sans-serif;
-  --num:'Marcellus','Shippori Mincho',serif;
-  color-scheme:light;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0;padding:0}
-h1,h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
+body{margin:0;background:var(--space);color:var(--white);font-family:var(--sans);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
 img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.sec-h{font-family:var(--mincho);font-weight:600;font-size:clamp(26px,3.4vw,40px);letter-spacing:.04em;line-height:1.4;color:var(--navy)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(22px,4vw,56px)}
+.h{font-weight:300;font-size:clamp(25px,3.4vw,46px);letter-spacing:.12em;line-height:1.5;text-align:center}
+:focus-visible{outline:2px solid var(--air);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{position:relative;overflow:hidden;background:var(--space) url(img/stars.jpg) center/cover no-repeat;color:#fff;min-height:clamp(640px,64vw,800px)}
-.earth{position:absolute;width:clamp(520px,70vw,1000px);max-width:none;right:clamp(-260px,-14vw,-90px);bottom:clamp(-520px,-36vw,-240px);will-change:transform}
-.craft{position:absolute;width:clamp(120px,17vw,230px);right:3%;top:57%;filter:brightness(.92) contrast(1.06);animation:drift 46s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(0,0) rotate(-4deg)}to{transform:translate(-70px,-22px) rotate(3deg)}}
-.hero-in{position:relative;padding-top:28px;padding-bottom:48px}
-.mast{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;font-size:13px;letter-spacing:.12em;border-bottom:1px solid rgba(198,164,92,.75);padding-bottom:12px}
-.mast small{font-size:12px;letter-spacing:.04em;color:#B9C1D4}
-.hero h1{margin-top:clamp(40px,7vw,92px);font-family:var(--mincho);font-weight:600;font-size:clamp(32px,5.4vw,64px);line-height:1.45;letter-spacing:.05em;animation:appear 1.4s ease both}
-.hero .lead{margin-top:24px;max-width:25em;font-size:15px;color:#D5DBEA;animation:appear 1.4s .3s ease both}
-@keyframes appear{from{opacity:0}to{opacity:1}}
-.credit{position:absolute;left:24px;bottom:14px;font-size:11px;letter-spacing:.06em;color:#8A93A8}
-@media (min-width:860px){.craft{top:30%;right:4%}.credit{left:auto;right:24px}}
+.sky{position:fixed;inset:0;z-index:-1;background:var(--space) url(img/stars.jpg) center/cover;overflow:hidden}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky .g{opacity:0;transition:opacity 1.2s}
+.sky.on .g{opacity:1}
+.sky .still{position:absolute;width:max(80vw,620px);max-width:none;right:-18vw;bottom:-46vw}
+.sky.on .still{display:none}
 </style>
-<header class="hero">
-  <img class="earth" src="img/earth.webp" alt="宇宙から撮影された地球。白い雲の下に海と大陸が見えます" width="1500" height="1500">
-  <img class="craft" src="img/landsat8.webp" alt="地球観測衛星 Landsat 8" width="760" height="448">
-  <div class="wrap hero-in">
-    <p class="mast"><span>株式会社WHERE　2026年 年末のご挨拶</span><small>パートナーの皆さまへ</small></p>
-    <h1>今年も一年、<br>ありがとうございました。</h1>
+<div class="sky" aria-hidden="true"><img class="still" src="img/earth.webp" alt="" width="1500" height="1500"><canvas class="g"></canvas><canvas class="l"></canvas></div>
+
+<style>
+.hero{position:relative;height:max(100vh,640px);height:max(100svh,640px);overflow:hidden;text-align:center}
+.mast{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;padding-top:clamp(20px,3vw,36px);font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.hero h1{margin-top:clamp(70px,15vh,170px);font-weight:200;font-size:clamp(29px,5.6vw,88px);line-height:1.5;letter-spacing:.1em;text-indent:.1em}
+.hero h1 span{display:block;animation:up 1.6s cubic-bezier(.2,.7,.2,1) both}
+@media (min-width:480px){.hero h1 span{white-space:nowrap}}
+.hero h1 span + span{animation-delay:.18s}
+.hero .lead{margin:clamp(14px,2.6vh,28px) auto 0;max-width:46em;font-size:clamp(14px,1.2vw,17px);letter-spacing:.04em;color:var(--soft);text-wrap:balance;animation:up 1.6s .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+.craft{position:absolute;width:clamp(120px,15vw,250px);max-width:none;left:12%;top:60%;filter:brightness(1.02) contrast(1.08);will-change:transform}
+.credit{position:absolute;left:0;right:0;bottom:clamp(14px,2vw,24px);font-size:11px;letter-spacing:.06em;color:#fff;text-shadow:0 0 6px #000,0 0 2px #000}
+</style>
+<header class="hero" data-stop="hero">
+  <img class="craft" src="img/landsat8.webp" alt="地球の上を飛ぶ人工衛星" width="760" height="448">
+  <div class="wrap">
+    <p class="mast"><span>株式会社WHERE　2026年 年末のご挨拶</span><span>パートナーの皆さまへ</span></p>
+    <h1><span>今年も一年、</span><span>ありがとうございました。</span></h1>
     <p class="lead">パートナーの皆さまへ。皆さまと一緒に進んだ2026年を、御礼とともにふりかえります。</p>
   </div>
   <p class="credit">写真：NASA</p>
 </header>
 
 <style>
-.thanks{background:var(--paper);padding:clamp(56px,9vw,112px) 0}
-.letter-box{display:flex;justify-content:center}
-.letter{font-family:var(--mincho);font-weight:500;font-size:17px;line-height:2.15;letter-spacing:.06em;color:var(--ink);max-width:32em}
-.letter h2{font-size:clamp(34px,4.4vw,48px);font-weight:600;letter-spacing:.3em;color:var(--navy);line-height:1.2;margin-block-end:1em}
+.thanks{padding:clamp(120px,24vh,260px) 0 clamp(160px,34vh,360px)}
+.letter{font-family:var(--mincho);font-weight:500;font-size:17px;line-height:2.2;letter-spacing:.07em;max-width:32em;text-shadow:0 0 18px var(--space),0 0 6px var(--space)}
+.letter h2{font-size:clamp(40px,6vw,76px);font-weight:600;letter-spacing:.3em;line-height:1.2;margin-block-end:.8em}
 .letter p{margin-block-end:.7em}
 .letter .to{margin-block-end:1.3em}
-.letter .sign{margin-block-start:1.4em;margin-block-end:0;text-align:end;font-size:15px}
+.letter .sign{margin-block-start:1.4em;margin-block-end:0;text-align:end;font-size:15px;color:var(--soft)}
 .letter .sign span{display:inline-block}
 .letter .sign span:first-child{margin-inline-end:1em}
 .tcy{text-combine-upright:all}
-@media (min-width:760px){
-  .letter{writing-mode:vertical-rl;height:31em;max-width:none;font-size:18px;letter-spacing:.1em}
-  .letter h2{margin-block-end:1.1em}
-}
+@media (min-width:760px){.letter{writing-mode:vertical-rl;height:31em;max-width:none;font-size:clamp(18px,1.5vw,21px);letter-spacing:.12em;margin:0 auto;width:max-content}}
 </style>
-<section class="thanks">
-  <div class="wrap letter-box">
+<section class="thanks" data-stop="letter">
+  <div class="wrap">
     <div class="letter">
       <h2>御礼</h2>
       <p class="to">パートナーの皆さまへ</p>
@@ -88,126 +89,105 @@ img{max-width:100%;height:auto;display:block}
 </section>
 
 <style>
-.figs{background:var(--paper);padding:0 0 clamp(64px,9vw,112px)}
-.figs .wrap{border-top:1px solid var(--rule);padding-top:clamp(40px,6vw,72px)}
-.figs-grid{display:grid;gap:32px clamp(32px,6vw,88px);margin-top:20px;align-items:end}
-.big .n{display:flex;align-items:baseline;gap:10px;line-height:.9;color:var(--navy)}
-.big .n b{font-family:var(--num);font-weight:400;font-size:clamp(132px,23vw,280px);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.big .n span{font-family:var(--mincho);font-weight:600;font-size:clamp(22px,3vw,36px);white-space:nowrap}
-.big .cap{margin-top:18px;max-width:26em;font-size:15px;color:var(--text)}
-.side > div{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:0 20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--rule)}
-.side > div:last-child{border-bottom:1px solid var(--rule)}
-.side dt{font-family:var(--mincho);font-weight:600;font-size:16px;color:var(--navy);white-space:nowrap}
-.side dt b{font-family:var(--num);font-weight:400;font-size:44px;line-height:1;margin-right:2px}
-.side dt small{font-size:14px;margin-right:4px}
-.side dd{font-size:14px;line-height:1.7;color:var(--text)}
-@media (min-width:860px){.figs-grid{grid-template-columns:1.15fr 1fr}}
+.figs{padding:clamp(90px,18vh,200px) 0 clamp(120px,26vh,280px)}
+.figs .big .n{font-size:clamp(120px,24vw,360px);font-weight:200}
+.figs .big .n small{font-size:.13em}
+.figs .big{text-align:center}
+.figs .big .n{justify-content:center}
+.figs .big .cap{max-width:34em;margin:16px auto 0;text-wrap:pretty}
+.side > div{text-align:center}
+.side dd{margin-inline:auto}
+.side{margin-top:clamp(40px,8vh,90px);display:grid;gap:clamp(22px,4vw,64px)}
+.side dt{font-weight:700;font-size:16px;white-space:nowrap}
+.side dt b{font-weight:300;font-size:clamp(44px,5vw,76px);letter-spacing:-.03em;line-height:1.15;margin-right:6px}
+.side dt span{font-size:15px;margin-right:6px}
+.side dd{margin-top:2px;font-size:14px;line-height:1.75;color:var(--soft);max-width:19em}
+@media (min-width:860px){.side{grid-template-columns:repeat(3,1fr)}}
 </style>
-<section class="figs">
+<section class="figs" data-stop="figs">
   <div class="wrap">
-    <h2 class="sec-h">数字で見る2026年</h2>
-    <div class="figs-grid">
-      <div class="big">
-        <p class="n"><b data-count="250">250</b><span>社を突破</span></p>
-        <p class="cap">累計の導入社数です。6月に200社、その後250社を超えました。2025年12月の100社から、1年で2.5倍になっています。</p>
-      </div>
-      <dl class="side">
-        <div><dt><small>約</small><b>7,300</b>万件</dt><dd>『WHERE』に入っている不動産データの件数</dd></div>
-        <div><dt><b>50</b>社</dt><dd>再生可能エネルギー事業者の導入社数（4月）</dd></div>
-        <div><dt><b>25</b>万基超</dt><dd>11月に譲り受けた『塔マップ』が記録している、全国の送電鉄塔</dd></div>
-      </dl>
+    <h2 class="h">数字で見る2026年</h2>
+    <div class="big">
+      <p class="n">250<small>社を突破</small></p>
+      <p class="cap">累計の導入社数です。6月に200社、その後250社を超えました。2025年12月の100社から、1年で2.5倍になっています。</p>
     </div>
+    <dl class="side">
+      <div><dt><span>約</span><b>7,300</b>万件</dt><dd>『WHERE』に入っている不動産データの件数</dd></div>
+      <div><dt><b>50</b>社</dt><dd>再生可能エネルギー事業者の導入社数（4月）</dd></div>
+      <div><dt><b>25</b>万基超</dt><dd>11月に譲り受けた『塔マップ』が記録している、全国の送電鉄塔</dd></div>
+    </dl>
   </div>
 </section>
 
 <style>
-.refs{background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 40 20'%3E%3Crect width='40' height='20' fill='%230F1B3D'/%3E%3Ccircle cx='20' cy='-10' r='20' fill='%230F1B3D' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='-10' r='14' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='-10' r='8' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='0' cy='0' r='20' fill='%230F1B3D' stroke='%231B2D60'/%3E%3Ccircle cx='0' cy='0' r='14' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='0' cy='0' r='8' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='40' cy='0' r='20' fill='%230F1B3D' stroke='%231B2D60'/%3E%3Ccircle cx='40' cy='0' r='14' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='40' cy='0' r='8' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='10' r='20' fill='%230F1B3D' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='10' r='14' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='10' r='8' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='0' cy='20' r='20' fill='%230F1B3D' stroke='%231B2D60'/%3E%3Ccircle cx='0' cy='20' r='14' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='0' cy='20' r='8' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='40' cy='20' r='20' fill='%230F1B3D' stroke='%231B2D60'/%3E%3Ccircle cx='40' cy='20' r='14' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='40' cy='20' r='8' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='30' r='20' fill='%230F1B3D' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='30' r='14' fill='none' stroke='%231B2D60'/%3E%3Ccircle cx='20' cy='30' r='8' fill='none' stroke='%231B2D60'/%3E%3C/svg%3E");color:#fff;padding:clamp(56px,8vw,104px) 0}
-.refs .sec-h{color:#fff}
-.refs .say{margin-top:14px;max-width:32em;font-size:15px;color:#D5DBEA}
-.flow{display:grid;gap:28px 0;margin-top:clamp(24px,4vw,44px);align-items:end}
-.flow .n{display:flex;align-items:baseline;gap:8px;line-height:.9}
-.flow .n b{font-family:var(--num);font-weight:400;font-size:clamp(104px,16vw,190px);font-variant-numeric:tabular-nums}
-.flow .n span{font-family:var(--mincho);font-weight:600;font-size:clamp(22px,2.6vw,32px)}
-.flow .cap{margin-top:12px;font-size:14.5px;color:#D5DBEA}
-.flow .to{display:none}
-.asof{margin-top:26px;font-size:12px;color:#A9B3CC}
-@media (min-width:860px){
-  .flow{grid-template-columns:auto minmax(80px,1fr) auto;column-gap:36px}
-  .flow .to{display:block;align-self:center;height:1px;background:var(--gold);position:relative}
-  .flow .to::after{content:"";position:absolute;right:0;top:-5px;width:10px;height:10px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg)}
-}
+.refs{position:relative;height:330vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(64px,10vh,110px)}
+.pin .wrap{width:100%}
+.pin{overflow:hidden;overflow:clip}
+.pin .h{font-size:clamp(21px,2.7vw,38px)}
+.say2{margin-top:10px;font-size:15px;color:var(--soft);text-shadow:0 0 12px var(--space)}
+.two{margin-top:clamp(8px,2vh,24px)}
+.n{display:flex;align-items:baseline;gap:.08em;line-height:1;font-weight:300;font-size:clamp(92px,17vw,250px);letter-spacing:-.045em;font-variant-numeric:tabular-nums;text-shadow:0 0 50px var(--space)}
+.n small{font-size:.2em;font-weight:700;letter-spacing:.02em;margin-left:.18em}
+.cap{margin-top:4px;font-size:clamp(14px,1.2vw,17px);color:var(--soft);text-shadow:0 0 12px var(--space)}
+.gold{color:var(--gold)}
+.gold .n{font-size:clamp(64px,9.5vw,140px)}
+.gold .cap{color:var(--gold)}
+.two > div + div{margin-top:clamp(10px,3vh,34px);transition:opacity .7s,transform .7s}
+.wait .two > div + div{opacity:0;transform:translateY(24px)}
+.asof{margin-top:16px;font-size:12px;color:var(--mute)}
+.pin .h,.pin .say2,.pin .asof{text-align:center}
+@media (max-width:859px){.pin .two{text-align:center}.pin .two .n{justify-content:center}}
+@media (min-width:860px){.pin{align-items:stretch;padding:9vh 0 5vh}.pin .wrap,.pin .col{display:flex;flex-direction:column}.pin .col{flex:1}.pin .two{flex:1;display:flex;justify-content:space-between;align-items:center;margin:0}.pin .n,.pin .gold .n{font-size:clamp(100px,12.5vw,200px);font-weight:200}.pin .two > div + div{margin:0;text-align:right}.pin .two > div + div .n{justify-content:flex-end}}
 </style>
-<section class="refs">
-  <div class="wrap">
-    <h2 class="sec-h">皆さまからいただいたご紹介</h2>
-    <p class="say">この一年、たくさんのお客様とのご縁をつないでいただきました。</p>
-    <div class="flow">
-      <div>
-        <p class="n"><b data-count="255">255</b><span>社</span></p>
-        <p class="cap">皆さまからご紹介いただいたお客様</p>
-      </div>
-      <i class="to" aria-hidden="true"></i>
-      <div>
-        <p class="n"><b data-count="25">25</b><span>社</span></p>
-        <p class="cap">そのうち、お取引につながったお客様</p>
-      </div>
+<section class="refs" data-stop="refs">
+  <div class="pin"><div class="wrap"><div class="col">
+    <h2 class="h">皆さまからいただいたご紹介</h2>
+    <p class="say2">この一年、たくさんのお客様とのご縁をつないでいただきました。</p>
+    <div class="two">
+      <div><p class="n"><b class="c255" style="font-weight:300">255</b><small>社</small></p><p class="cap">皆さまからご紹介いただいたお客様</p></div>
+      <div class="gold"><p class="n">25<small>社</small></p><p class="cap">そのうち、お取引につながったお客様</p></div>
     </div>
     <p class="asof">2026年1月から12月22日までの集計です。</p>
-  </div>
+  </div></div></div>
 </section>
 
 <style>
-.year{padding:clamp(64px,9vw,112px) 0 clamp(56px,8vw,96px)}
-.year .intro{margin-top:14px;max-width:34em;font-size:15px;color:var(--text)}
-.track{position:relative;margin-top:clamp(28px,4vw,48px)}
-.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.route .base{fill:none;stroke:#AEB6C6;stroke-width:1.5;stroke-dasharray:1 7;stroke-linecap:round}
-.route .lit{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round}
-.route .core{fill:var(--white);stroke:#9AA3B5;stroke-width:1.5;transition:fill .3s,stroke .3s}
-.route .ping{fill:none;stroke:var(--blue);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
-.route .dot.on .core{fill:var(--blue);stroke:var(--blue)}
-.route .dot.on .ping{animation:ping .9s ease-out}
-@keyframes ping{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.6)}}
-.mark{position:absolute;left:0;top:0;width:62px;max-width:none;pointer-events:none;z-index:2;will-change:transform}
-.events{position:relative;list-style:none;display:grid;gap:30px;padding:8px 0 90px}
-.qm{padding:26px 0 2px 44px;line-height:1}
-.qm span{display:inline-block;background:var(--white);font-family:var(--mincho);font-weight:600;font-size:20px;color:var(--navy)}
-.qm b{font-family:var(--num);font-weight:400;font-size:clamp(44px,6vw,64px);letter-spacing:.01em;margin-right:4px}
-.ev{display:grid;grid-template-columns:44px minmax(0,1fr)}
-.ev article{grid-column:2;border-top:1px solid var(--ink);padding-top:12px}
-.when{display:flex;align-items:baseline;gap:14px}
-.when time{font-family:var(--mincho);font-weight:500;font-size:24px;line-height:1.3;letter-spacing:.02em;color:#9AA3B5;transition:color .5s}
-.when span{font-size:12.5px;font-weight:700;color:var(--mute)}
-.ev.lit .when time{color:var(--blue)}
-.ev h3{margin-top:2px;font-size:17px;font-weight:700;line-height:1.6;color:var(--ink)}
-.ev p.tx{margin-top:4px;font-size:14.5px;line-height:1.8;color:var(--text)}
-.ev.feat h3{font-family:var(--mincho);font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:.03em;line-height:1.5;color:var(--navy)}
-.ev ul{margin-top:10px;list-style:none;font-size:14.5px;color:var(--text)}
-.ev ul li{padding:7px 0 7px 18px;border-top:1px dotted var(--rule);position:relative;line-height:1.7}
-.ev ul li::before{content:"";position:absolute;left:2px;top:1.15em;width:7px;height:1px;background:var(--navy)}
-.ev figure{margin-top:14px}
-.ev figure img{width:100%;filter:grayscale(.9) brightness(1.03);transition:filter 1s}
-.ev.lit figure img{filter:none}
-.slot{aspect-ratio:16 / 9;background:#E3E6EC;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:var(--mute)}
-.note{margin-top:8px;font-size:13px;color:var(--mute)}
-@media (min-width:860px){
-  .events{gap:26px}
-  .ev{grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr)}
-  .ev.l article{grid-column:1}
-  .ev.r article{grid-column:3}
-  .qm{padding:34px 0 10px;text-align:center}
-  .qm span{padding:6px 22px}
-  .note{text-align:center}
-}
+.year{position:relative;height:1500vh}
+.orbit{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.orbit header{position:absolute;left:0;right:0;top:clamp(20px,4.4vh,46px);text-align:center;padding:0 20px;z-index:2}
+.orbit .say2{margin-top:2px;font-size:13px}
+@media (min-width:860px){.orbit header{left:clamp(20px,4vw,64px);right:auto;padding:0;text-align:left}.orbit header .h{text-align:left;font-size:clamp(22px,2.2vw,32px)}}
+.q{position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(16px,3vh,36px);z-index:2;font-weight:700;font-size:17px;line-height:1;text-shadow:0 0 16px var(--space),0 0 5px var(--space)}
+.q b{font-weight:200;font-size:clamp(54px,8vw,124px);letter-spacing:-.05em;margin-right:6px}
+.arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arc path{fill:none;stroke:rgba(200,220,255,.5);stroke-width:1.2}
+.arc circle{fill:#fff}
+.mark{position:absolute;left:50%;top:0;width:clamp(74px,8vw,124px);max-width:none;pointer-events:none;z-index:3}
+.events{list-style:none;position:absolute;inset:0}
+.qm{display:none}
+.ev{position:absolute;left:50%;top:0;width:min(600px,84vw);will-change:transform,opacity;transform-origin:50% 100%}
+.ev article{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ev figure{order:-1;margin-bottom:16px}
+.ev figure img{width:auto;max-width:100%;max-height:31vh;max-height:31svh;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.when{display:flex;align-items:baseline;gap:12px}
+.when time{font-weight:200;font-size:clamp(44px,5vw,76px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.when span{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--air)}
+.ev article:not(:has(figure)) time{font-size:clamp(72px,9vw,142px)}
+.ev article:not(:has(figure)) h3{font-size:clamp(20px,2.3vw,33px)}
+.ev article:not(:has(figure)) .tx,.ev article:not(:has(figure)) ul{font-size:clamp(15px,1.25vw,18px)}
+.ev h3{margin-top:8px;font-size:clamp(18px,1.9vw,27px);font-weight:700;line-height:1.55}
+.ev .tx{margin-top:8px;font-size:15px;line-height:1.8;color:var(--soft);text-wrap:pretty}
+.ev ul{margin-top:10px;list-style:none;font-size:15px;color:var(--soft)}
+.ev ul li{padding:5px 0;line-height:1.6}
+.year.flat{height:auto;padding:80px 0}
+.flat .orbit{position:static;height:auto}.flat .orbit header,.flat .events,.flat .ev{position:static}.flat .ev{margin:56px auto;transform:none!important;opacity:1!important;visibility:visible!important}.flat .arc,.flat .mark,.flat .q{display:none}
 </style>
-<section class="year">
-  <div class="wrap">
-    <h2 class="sec-h">2026年のできごと</h2>
-    <p class="intro">画面を下へ進めると、衛星が4月から12月へ進みます。</p>
-
-    <div class="track">
-      <svg class="route" aria-hidden="true"><path class="base"/><path class="lit"/><g class="dots"></g></svg>
-      <ol class="events">
+<section class="year" data-stop="year">
+  <div class="orbit">
+    <header><h2 class="h">2026年のできごと</h2><p class="say2">画面を下へ進めると、衛星が4月から12月へ進みます。</p></header>
+    <svg class="arc" aria-hidden="true"><path/><g></g></svg>
+    <ol class="events">
         <li class="qm"><span><b>4–6</b>月</span></li>
         <li class="ev l"><article>
           <p class="when"><time>4.23</time><span>実績</span></p>
@@ -299,141 +279,275 @@ img{max-width:100%;height:auto;display:block}
           <h3>日経クロストレンド「未来の市場をつくる100社【2027年版】」に選出</h3>
         </article></li>
       </ol>
-      <img class="mark" src="img/landsat8-small.webp" alt="" width="160" height="94">
-    </div>
+    <img class="mark" src="img/landsat8-small.webp" alt="" width="160" height="94">
+    <p class="q" aria-hidden="true"><b>4–6</b>月</p>
   </div>
 </section>
 
 <style>
-.closing{background:var(--space) url(img/stars.jpg) center top/cover no-repeat;color:#fff;padding:clamp(72px,10vw,128px) 0 clamp(40px,6vw,72px)}
-.closing h2{font-family:var(--mincho);font-weight:600;font-size:clamp(26px,4vw,48px);line-height:1.55;letter-spacing:.05em}
-.closing .msg{margin-top:20px;font-size:15px;color:#D5DBEA;max-width:36em}
-.team{margin:clamp(36px,5vw,64px) auto 0;max-width:1320px}
+.closing{padding-top:clamp(60px,12vh,140px)}
+.closing .say{min-height:92vh;min-height:92svh}
+.closing .say{text-align:center}
+.closing .h{font-size:clamp(20px,3.3vw,46px);letter-spacing:.06em}
+.closing .msg{margin:26px auto 0;font-size:clamp(15px,1.25vw,17px);line-height:2;color:var(--soft);max-width:44em;text-align:start;text-shadow:0 0 12px var(--space)}
+.knot2{display:block;width:112px;height:auto;margin:0 auto 20px}
+.team{background:var(--space)}
 .team img{width:100%}
-.knot2{display:block;width:104px;height:auto;margin:0 0 18px -8px}
-.end{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;margin-top:22px}
-.end .from{font-family:var(--mincho);font-size:16px;letter-spacing:.08em}
+.foot{background:var(--space);padding:26px 0 76px}
+.end{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline}
+.end p{font-family:var(--mincho);font-size:17px;letter-spacing:.08em}
 .end a{font-size:13px;color:#fff;text-underline-offset:5px}
 </style>
 <section class="closing">
-  <div class="wrap">
+  <div class="wrap say" data-stop="dawn">
     <svg class="knot2" viewBox="0 0 168 100" aria-hidden="true"><defs><g id="mzw" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0,50 L78,50"/><path d="M84,50 C66,16 20,8 16,30 C12,52 58,60 84,50"/><path d="M84,50 C72,64 58,78 40,90"/></g><g id="mzr" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M168,50 L90,50"/><path d="M84,50 C102,16 148,8 152,30 C156,52 110,60 84,50"/><path d="M84,50 C96,64 110,78 128,90"/></g><g id="mzk"><use href="#mzw" stroke="#B4BBC9" stroke-width="9"/><use href="#mzw" stroke="#fff" stroke-width="7.4"/><use href="#mzw" stroke="#C4CAD6" stroke-width="4.4"/><use href="#mzw" stroke="#fff" stroke-width="2.6"/><use href="#mzr" stroke="#B8232B" stroke-width="8"/><use href="#mzr" stroke="#E9B9BB" stroke-width="4.4"/><use href="#mzr" stroke="#B8232B" stroke-width="2.6"/><rect x="76" y="40" width="8" height="20" rx="2" fill="#fff" stroke="#B4BBC9" stroke-width=".8"/><rect x="84" y="40" width="8" height="20" rx="2" fill="#B8232B"/></g></defs><use href="#mzk"/></svg>
-    <h2>今年も一年、ありがとうございました。<br>来年も、どうぞよろしくお願いいたします。</h2>
+    <h2 class="h">今年も一年、ありがとうございました。<br>来年も、どうぞよろしくお願いいたします。</h2>
     <p class="msg">2026年も大変お世話になり、本当にありがとうございました。皆さまのお力添えのおかげで、弊社は今年も全力で事業に取り組むことができました。来年も進化を重ねながら、皆さまと一緒に成長していきたいと考えています。今後とも、変わらぬお付き合いをよろしくお願いいたします。</p>
   </div>
   <figure class="team"><img src="img/team.jpg" alt="SRC2026の会場で、おそろいの青いつなぎを着たWHEREのメンバーが、こぶしを上げて並んでいる集合写真" width="2000" height="1333" loading="lazy"></figure>
-  <div class="wrap end">
-    <p class="from">株式会社WHERE　メンバー一同</p>
-    <a href="#" id="again">はじめに戻る</a>
-  </div>
+  <div class="foot"><div class="wrap end"><p>株式会社WHERE　メンバー一同</p><a href="#" id="again">はじめに戻る</a></div></div>
 </section>
 
+<script id="glsl" type="x-shader/x-fragment">#version 300 es
+precision highp float;precision highp int;uniform vec2 R;uniform float dim;out vec4 o;
+uint hh(uvec3 q){uint x=q.x*1597334673u+q.y*3812015801u+q.z*2798796415u+48213u;x=(x^x>>15u)*0x846ca68bu;return x^x>>13u;}
+float thash(vec3 p){return float(hh(uvec3(ivec3(floor(p))))>>8u)/16777216.;}
+float thash(vec2 p){return thash(vec3(p,0.));}
+float tnoise(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(thash(i),thash(i+vec2(1,0)),f.x),mix(thash(i+vec2(0,1)),thash(i+1.),f.x),f.y);}
+float tnoise(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);
+ return mix(mix(mix(thash(i),thash(i+vec3(1,0,0)),f.x),mix(thash(i+vec3(0,1,0)),thash(i+vec3(1,1,0)),f.x),f.y),mix(mix(thash(i+vec3(0,0,1)),thash(i+vec3(1,0,1)),f.x),mix(thash(i+vec3(0,1,1)),thash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+
+uniform vec3 cam, fw, ri, up, sun, air, sea, warm; uniform vec2 sh; uniform float foc, t, chart, wide; uniform sampler2D day, mixd, japan;
+vec2 ll(vec3 n){ return vec2(atan(-n.z, n.x), asin(clamp(n.y, -1., 1.))); }
+float star(vec3 d, float k){
+  vec3 a = abs(d), q; vec2 u;
+  if (a.x > a.y && a.x > a.z) { u = d.yz / a.x; q = vec3(sign(d.x), 0., 0.); } else if (a.y > a.z) { u = d.xz / a.y; q = vec3(0., sign(d.y), 0.); } else { u = d.xy / a.z; q = vec3(0., 0., sign(d.z)); }
+  vec2 g = u * k, c = floor(g), f = fract(g) - .5; vec2 s = c + q.xy * 311. + q.z * 97. + 500.;
+  float h = thash(s), m = thash(s + 71.);
+  vec2 o2 = (vec2(thash(s + 13.), thash(s + 29.)) - .5) * .7;
+  float r = length(f - o2) / k * 540. * foc;
+  return step(.80, h) * (exp(-r * r * .9) * (.25 + m * m * 1.2) + exp(-r * .8) * .12 * m);
+}
+void main(){
+  vec2 uv = gl_FragCoord.xy / R, px = gl_FragCoord.xy;
+  vec2 q = (uv * 2. - 1.) * vec2(wide, 1.) - sh;
+  vec3 rd = normalize(fw * foc + ri * q.x + up * q.y);
+  float b = dot(cam, rd), c = dot(cam, cam) - 1., disc = b * b - c;
+  vec3 col;
+  if (disc > 0. && b < 0.) {
+    vec3 n = normalize(cam + rd * (-b - sqrt(disc))); vec2 L = ll(n);
+    vec2 g = vec2(L.x / 6.2831853 + .5, L.y / 3.1415927 + .5);
+    float near = clamp((1.75 - length(cam)) * 3., 0., 1.);
+    vec3 dc = texture(day, g).rgb, m = texture(mixd, g).rgb;
+    vec2 cu = vec2(fract(g.x + t * .00025), g.y); float cl = texture(mixd, cu).g;
+    float fine = tnoise(g * vec2(1600., 800.)) * .5 + tnoise(g * vec2(4200., 2100.)) * .3 + .2;
+    cl = clamp(cl * mix(1., .45 + fine, .75), 0., 1.);
+    float lamb = dot(n, sun), lit = smoothstep(-.06, .5, lamb), dusk = exp(-pow((lamb - .02) * 7., 2.));
+    vec3 base = mix(dc, sea * 1.2, m.b * .55);
+    vec3 h = normalize(sun - rd); float sp = pow(max(dot(n, h), 0.), 60.) * m.b * .3 * (1. - chart * .75);
+    vec3 dayc = base * (.08 + 1.25 * lit) + mix(warm, vec3(1.), .5) * sp * lit;
+    dayc = mix(dayc, vec3(.95, .97, 1.) * (.1 + 1.05 * lit), cl * .85 * (1. - chart * .6));
+    dayc += warm * dusk * .16 * (.4 + cl);
+    float nl = max(m.r - .04, 0.);
+    vec3 city = mix(warm * vec3(1., .72, .42), vec3(1., .95, .85), nl) * (pow(nl, 1.1) * 2.6) * (1. - cl * .6);
+    vec3 nightc = base * vec3(.07, .12, .26) + sea * .07 + vec3(.32, .45, .85) * cl * .13 * (1. - chart * .7) + city * (1. - chart * .55);
+    col = mix(nightc, dayc, smoothstep(-.08, .16, lamb));
+    vec2 deg = L * 57.29578; if (deg.x < 0.) deg.x += 360.;
+    if (chart > .001) {
+      vec2 w = (deg - vec2(122., 24.)) / vec2(28., 23.); float in_ = step(0., w.x) * step(w.x, 1.) * step(0., w.y) * step(w.y, 1.);
+      vec3 j = texture(japan, clamp(w, 0., 1.)).rgb;   // b: glow round the coast, g: any land, r: signed distance
+      float aa = fwidth(j.r) + .004, inland = smoothstep(.5 - aa, .5 + aa, j.r), line = exp(-abs(j.r - .5) * 26.);
+      col += in_ * chart * (air * j.b * .16 * (1. - inland) + air * line * .75 + mix(sea, air, .35) * inland * .42);
+      vec2 gr = abs(fract(deg / 5. + .5) - .5) * 5. / fwidth(deg); float gl = 1. - min(min(gr.x, gr.y), 1.);
+      col += air * gl * .13 * chart;
+    }
+    float fr = pow(1. - max(dot(n, -rd), 0.), 3.2), wrap = smoothstep(-.35, .5, lamb);
+    col = mix(col, air * (.12 + 1.15 * wrap), clamp(fr * (.35 + .6 * wrap), 0., .92));
+  } else {
+    float s0 = -b, hh = length(cam + rd * max(s0, 0.)) - 1.; vec3 pn = normalize(cam + rd * max(s0, 0.));
+    float lam = dot(pn, sun), wrap = smoothstep(-.42, .45, lam);
+    float a1 = exp(-hh * 60.), a2 = exp(-hh * 15.);
+    col = vec3(.008, .012, .028) + (star(rd, 46.) + star(rd, 90.) * .8) * vec3(.85, .92, 1.) * (1. - a2);
+    col += vec3(.02, .035, .09) * smoothstep(.45, .8, tnoise(rd * 3. + 5.) * .7 + tnoise(rd * 9.) * .3) * .6;
+    if (s0 > 0.) col += air * (a1 * (.16 + 1.25 * wrap) + a2 * .42 * wrap) + warm * vec3(1., .66, .38) * a1 * .8 * smoothstep(-.35, 0., lam) * (1. - smoothstep(.05, .5, lam));
+    else col += vec3(0.);
+    float sd = max(dot(rd, sun), 0.); 
+    col += (warm * .5 + .5) * (pow(sd, 2600.) * 2.6 + pow(sd, 260.) * .5) + warm * vec3(1., .72, .44) * (pow(sd, 60.) * .34 + pow(sd, 14.) * .12);
+  }
+  float g2 = max(dot(rd, sun), 0.); col += warm * vec3(1., .72, .44) * pow(g2, 60.) * .2;
+  col = 1. - exp(-col * 1.35);
+  col = mix(col, col * col * (3. - 2. * col), .35) + (thash(px) - .5) / 255.;
+  o = vec4(clamp(col, 0., 1.) * dim, 1.);
+}</script>
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = x => x * x * (3 - 2 * x);
 
-  /* 数字のカウントアップ（それぞれ1回だけ） */
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
-      (function tick(t) {
-        const k = Math.min(1, Math.max(0, (t - t0) / dur)), v = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(end * v);
-        if (k < 1) requestAnimationFrame(tick);
-      })(t0);
-    }), {threshold: .5});
-    document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+  /* ---- 地球の座標 ---- */
+  const D = Math.PI / 180, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => a.map((v, i) => v - b[i]);
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+  const at3 = (lon, lat, r = 1) => [r * Math.cos(lat * D) * Math.cos(lon * D), r * Math.sin(lat * D), -r * Math.cos(lat * D) * Math.sin(lon * D)];
+  function view(p) {
+    const [lo, la, r, tlo, tla, foc, sx, sy] = p, cam = at3(lo, la, r), tgt = at3(tlo, tla), fw = unit(sub(tgt, cam)), ri = unit(cross(fw, unit([tgt[0], tgt[1] + .6, tgt[2]]))), up = cross(ri, fw);
+    const q = fw.map((f, i) => f * foc * (p[13] ?? 1) + ri[i] * (p[8] - sx) + up[i] * (p[9] - sy));
+    return { cam, fw, ri, up, foc, sh: [sx, sy], sun: unit(q) };
   }
 
-  /* 曲線の上を進む衛星 */
-  const hero = document.querySelector('.hero'), earth = document.querySelector('.earth');
-  const track = document.querySelector('.track');
-  const svg = track.querySelector('.route');
-  const base = svg.querySelector('.base'), lit = svg.querySelector('.lit'), dotsG = svg.querySelector('.dots');
-  const mark = track.querySelector('.mark');
-  const items = [...track.querySelectorAll('.events > li')];
-  const wideMq = matchMedia('(min-width: 860px)');
-  let total = 0, evs = [], marks = [], dots = [], cur = 0, target = 0, h = 0, raf = 0;
-
-  function lenAtY(y) {
-    let lo = 0, hi = total;
-    for (let i = 0; i < 22; i++) {
-      const mid = (lo + hi) / 2;
-      if (lit.getPointAtLength(mid).y < y) lo = mid; else hi = mid;
+  /* ---- 場面ごとの視点：経度, 緯度, 中心からの距離, 見る先の経度, 緯度, レンズ, 画面のずれx, y, 太陽の画面位置x, y, 日本の輪郭, 明るさ, 灯り ---- */
+  const wide = {
+    hero:   [126, 2, 1.42, 138, 45, 2.1, 0, -.34, 1.6, 2.6, 0, 1, 0, -.25],
+    letter: [118, 12, 1.9, 130, 34, 2.4, 0, -1.25, 2.4, 1.4, 0, .75, 0, .5],
+    figs:   [128, 14, 2.3, 136, 34, 3, 0, -.5, 3.6, .8, .5, .46, 0, 1],
+    refs0:  [137, 26, 1.7, 137.6, 36.4, 2.6, 0, -.02, 4, .7, 1, .95, 0, 1],
+    refs1:  [138.6, 28, 1.52, 137.6, 36.4, 2.6, 0, -.02, 4, .7, 1, .95, 1, 1],
+    year0:  [150, 4, 1.3, 178, 33, 2.1, .2, -.68, -1.6, 2.4, 0, .95, 0, -.3],
+    year1:  [410, 8, 1.3, 438, 37, 2.1, .2, -.68, 2.6, .7, 0, .95, 0, .5],
+    dawn0:  [482, 6, 1.42, 514, 36, 2.2, 0, -.86, 0, -1.3, 0, 1, 0, 1],
+    dawn1:  [488, 9, 1.42, 520, 39, 2.2, 0, -.8, 0, -.74, 0, 1, 0, 1],
+  };
+  const tall = {
+    hero:   [126, 2, 1.42, 138, 45, 1.35, 0, -.1, 1.6, 2.6, 0, 1, 0, -.25],
+    letter: [118, 12, 1.9, 130, 34, 1.9, 0, -1.3, 1.6, 1, 0, .65, 0, .6],
+    figs:   [128, 14, 2.3, 136, 34, 2, 0, -.6, 3.6, .8, .4, .36, 0, 1],
+    refs0:  [137, 26, 1.62, 137.6, 36.9, 1.3, 0, .5, 4, .7, 1, .95, 0, 1],
+    refs1:  [140, 28, 1.5, 137.6, 36.9, 1.24, 0, .5, 4, .7, 1, .95, 1, 1],
+    year0:  [150, 4, 1.3, 178, 33, 1.5, 0, -.66, -1.6, 2.4, 0, .95, 0, -.3],
+    year1:  [410, 8, 1.3, 438, 37, 1.5, 0, -.66, 2.6, .7, 0, .95, 0, .5],
+    dawn0:  [482, 6, 1.42, 514, 36, 1.7, 0, -.7, 0, -1.1, 0, 1, 0, 1],
+    dawn1:  [488, 9, 1.42, 520, 39, 1.7, 0, -.62, 0, -.56, 0, 1, 0, 1],
+  };
+  const sec = Object.fromEntries([...document.querySelectorAll('[data-stop]')].map(e => [e.dataset.stop, e]));
+  let stops = [], refsBox = [0, 1];
+  function measure() {
+    const S = innerWidth > innerHeight * .95 ? wide : tall, H = innerHeight, top = e => e.getBoundingClientRect().top + scrollY, box = e => [top(e), top(e) + e.offsetHeight];
+    const [l0, l1] = box(sec.letter), [r0, r1] = box(sec.refs), [f0, f1] = box(sec.figs), [y0, y1] = box(sec.year), [d0, d1] = box(sec.dawn);
+    refsBox = [r0, r1 - H];
+    stops = [[0, S.hero], [l0 - H * .35, S.letter], [l1 - H * .9, S.letter], [f0 + H * .02, S.figs], [Math.max(f0 + H * .05, f1 - H * 1.05), S.figs], [r0, S.refs0], [r1 - H, S.refs1], [y0, S.year0], [y1 - H, S.year1], [d0 - H * .3, S.dawn0], [d0 + H * .25, S.dawn1]];
+    for (let i = 1; i < stops.length; i++) stops[i][0] = Math.max(stops[i][0], stops[i - 1][0] + 1);
+  }
+  function mix(y) {
+    if (y <= stops[0][0]) return stops[0][1];
+    for (let i = 1; i < stops.length; i++) if (y < stops[i][0]) {
+      const [a, A] = stops[i - 1], [b, B] = stops[i], u = (y - a) / (b - a), k = i === 8 ? u : ease(u);   // 年表のあいだは一定の速さで回る
+      const n = i => i[13] ?? 1; return [...A.slice(0, 13), n(A)].map((v, j) => j === 2 ? Math.exp(Math.log(v) + (Math.log(B[2]) - Math.log(v)) * k) : v + ((B[j] ?? 1) - v) * k);
     }
-    return (lo + hi) / 2;
+    return stops[stops.length - 1][1];
   }
 
-  function build() {
-    const w = track.clientWidth; h = track.clientHeight;
-    if (!w || !h) return;
-    const wide = wideMq.matches, cx = wide ? w / 2 : 14, amp = wide ? 52 : 8;
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const pts = [[cx, 0]], anchors = [];
-    evs = [];
-    let n = 0;
-    items.forEach(li => {
-      if (li.classList.contains('qm')) { pts.push([cx, li.offsetTop + li.offsetHeight / 2]); return; }
-      const left = wide ? li.classList.contains('l') : (n % 2 === 0);
-      const p = [cx + (left ? -amp : amp), li.offsetTop + 32];
-      pts.push(p); anchors.push(p); evs.push(li); n++;
+  /* ---- 描画 ---- */
+  const sky = $('.sky'), gc = $('.sky .g'), lc = $('.sky .l'), L = lc.getContext('2d');
+  let gl, U = {}, ready = false, scale = 1, W = 1, H = 1;
+  function compile() {
+    gl = gc.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) return false;
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, $('#glsl').textContent.trim()]]) {
+      const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(x)); return false; } gl.attachShader(p, x);
+    }
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return false;
+    gl.useProgram(p); for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const u = gl.getActiveUniform(p, i).name; U[u] = gl.getUniformLocation(p, u); }
+    return true;
+  }
+  const picture = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  async function load() {
+    if (!compile()) return;
+    const max = gl.getParameter(gl.MAX_TEXTURE_SIZE), pics = await Promise.all(['day', 'mix', 'japan'].map(n => picture('img/' + n + '.webp')));
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    pics.forEach((im, i) => {
+      let s = im; if (im.width > max) { s = document.createElement('canvas'); s.width = max; s.height = im.height * max / im.width; s.getContext('2d').drawImage(im, 0, 0, s.width, s.height); }
+      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, i < 2 ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(U[['day', 'mixd', 'japan'][i]], i);
     });
-    pts.push([cx, h]);
-    let d = `M${pts[0][0]},${pts[0][1]}`;
-    for (let i = 1; i < pts.length; i++) {
-      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2;
-      d += ` C${x0},${m} ${x1},${m} ${x1},${y1}`;
-    }
-    base.setAttribute('d', d); lit.setAttribute('d', d);
-    total = lit.getTotalLength();
-    lit.style.strokeDasharray = `${total} ${total}`;
-    marks = anchors.map(p => lenAtY(p[1]));
-    dotsG.innerHTML = anchors.map(p => `<g class="dot" transform="translate(${p[0]} ${p[1]})"><circle class="ping" r="6"/><circle class="core" r="5"/></g>`).join('');
-    dots = [...dotsG.children];
-    onScroll(true);
+    const rgb = v => { const n = parseInt(v.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map(x => x / 255); };
+    gl.uniform3fv(U.air, rgb('#6FA8FF')); gl.uniform3fv(U.sea, rgb('#0B1E46')); gl.uniform3fv(U.warm, rgb('#E9C27A'));
+    ready = true; size(); sky.classList.add('on'); kick();
+  }
+  function size() {
+    W = sky.clientWidth; H = sky.clientHeight;
+    const d = Math.min(devicePixelRatio || 1, 1.5), k = Math.min(d, Math.sqrt(2.2e6 / (W * H))) * scale;
+    gc.width = Math.max(2, W * k | 0); gc.height = Math.max(2, H * k | 0); lc.width = W * d | 0; lc.height = H * d | 0; L.setTransform(d, 0, 0, d, 0, 0);
   }
 
-  function frame() {
+  /* ---- 255の灯り ---- */
+  const sites = [[140.86,40.21],[136.02,35.09],[138.74,35.91],[137.6,36.44],[138.05,36.55],[131.28,34.33],[130.64,33.22],[140.48,40.28],[133.55,35.02],[138.34,37.16],[130.51,32.1],[132.41,33.08],[138.3,35.11],[135.9,34.6],[139.86,35.62],[135.24,34.04],[137.1,36.01],[138.36,36.67],[140.76,37.49],[140.14,38.6],[139.07,35.56],[139.82,36.11],[139.05,34.99],[142.68,44.84],[140.31,36.02],[140.24,36.49],[140.54,39.65],[136.48,35.29],[139.02,37.14],[141.31,39.17],[130.52,33.56],[136.61,34.29],[129.89,32.71],[133.57,35.4],[139.3,36.1],[137.44,34.85],[138.85,37.76],[135.3,34.83],[141.45,38.56],[141.39,39.81],[137.02,35.46],[138.04,35.74],[134.24,34.92],[134.96,35.35],[141.81,45.31],[129.2,34.3],[137.6,36.79],[142.21,43.09],[129.95,33.22],[130.5,31.49],[145.0,43.64],[137.12,36.52],[140.94,36.94],[134.64,35.39],[132.78,34.44],[130.01,32.4],[141.11,40.86],[130.79,32.71],[142.21,44.36],[139.61,37.42],[139.41,35.79],[141.07,43.09],[141.89,44.82],[135.45,35.4],[130.95,33.4],[134.0,34.35],[132.98,35.09],[139.65,35.28],[139.88,42.41],[138.7,36.25],[135.57,34.5],[141.57,43.45],[136.66,36.67],[140.85,42.56],[143.65,44.11],[144.68,43.2],[136.35,35.61],[133.84,33.51],[142.76,42.74],[131.51,34.09],[140.69,35.89],[131.34,33.41],[141.0,38.91],[134.52,34.76],[130.96,33.9],[139.09,36.64],[136.28,34.88],[136.2,36.21],[144.41,43.0],[141.6,42.81],[140.43,38.29],[138.39,36.15],[136.38,34.56],[135.82,35.39],[131.62,32.86],[142.98,43.32],[136.21,34.17],[135.99,33.84],[140.64,40.83],[141.21,40.26],[133.25,34.44],[141.66,39.28],[132.15,34.46],[140.57,39.06],[139.45,37.75],[140.29,37.42],[137.48,36.12],[138.45,35.75],[140.38,36.98],[137.35,35.36],[140.31,35.45],[140.19,39.38],[131.56,33.67],[136.78,35.8],[143.25,42.88],[138.76,35.17],[130.85,31.86],[137.78,35.42],[134.19,33.56],[141.82,43.82],[130.99,30.68],[142.35,44.95],[140.29,42.76],[129.7,31.68],[133.1,35.58],[134.96,34.64],[141.78,39.8],[144.0,43.78],[134.24,33.91],[136.84,36.35],[138.07,34.64],[130.3,33.28],[131.64,33.2],[141.01,41.86],[134.11,35.54],[139.3,34.39],[140.55,41.79],[141.88,43.28],[138.72,37.35],[130.22,32.79],[140.56,36.38],[134.62,33.96],[137.0,35.01],[142.51,44.18],[139.72,38.02],[140.93,41.45],[139.88,36.45],[135.62,34.9],[140.36,37.9],[142.44,43.7],[132.98,34.75],[143.65,43.31],[141.1,38.45],[142.81,43.62],[142.21,42.62],[137.09,34.59],[131.04,32.21],[141.31,42.56],[132.4,33.9],[141.3,45.19],[140.09,36.81],[132.86,34.02],[133.71,33.92],[143.19,42.49],[140.19,40.76],[130.76,31.06],[140.11,38.92],[129.11,32.98],[130.18,33.59],[139.44,36.61],[133.18,33.79],[130.25,31.75],[139.84,34.9],[143.34,43.55],[131.32,33.06],[130.34,32.44],[135.69,34.16],[128.61,32.65],[132.74,32.8],[131.07,31.29],[140.59,43.14],[129.66,32.96],[133.61,34.67],[139.6,33.85],[137.12,37.38],[132.41,35.14],[135.52,33.71],[131.86,34.29],[137.93,35.04],[129.38,33.17],[132.31,34.81],[132.81,33.19],[140.75,42.11],[131.56,34.62],[142.86,43.95],[137.99,36.92],[142.41,42.36],[134.84,34.24],[139.66,38.51],[138.34,38.11],[145.3,43.28],[133.26,35.29],[141.11,39.45],[130.96,33.01],[129.78,33.74],[140.21,42.29],[139.75,37.04],[136.64,34.98],[140.24,41.64],[142.07,43.58],[139.91,37.6],[141.49,40.54],[139.31,35.33],[137.7,35.78],[143.59,42.89],[140.93,39.85],[138.78,34.74],[131.4,32.28],[140.81,38.64],[139.46,34.72],[132.54,33.49],[144.51,43.92],[132.56,34.19],[144.12,43.21],[136.44,35.96],[135.09,35.66],[141.4,43.15],[134.98,35.02],[143.21,44.19],[138.66,36.85],[140.49,38.66],[133.04,36.02],[131.28,31.65],[140.18,39.89],[137.05,37.04],[133.24,33.24],[133.34,36.17],[139.18,37.44],[140.93,37.99],[140.38,41.12],[131.69,32.46],[136.71,37.09],[133.44,33.59],[137.82,36.11],[141.88,40.14],[139.82,39.89],[142.96,44.44],[141.26,41.19],[141.96,39.45],[131.95,34.74],[144.99,44.08],[141.55,38.91],[140.9,40.61],[140.0,35.31],[133.9,35.1]], rnd = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+  const lamps = sites.map(([lon, lat], i) => ({ p: at3(lon, lat), lon, lat, j: rnd(i), d: Math.hypot((lon - 139.7) * .8, lat - 35.7) }));
+  [...lamps].sort((a, b) => a.d + a.j * 2 - b.d - b.j * 2).forEach((o, k) => o.k = k / 254);
+  [...lamps].sort((a, b) => a.lat - b.lat).filter((_, i) => i % 10 === 5).slice(0, 25).forEach((o, k) => { o.g = k / 24; o.gold = true; });
+  const dotPic = c => { const g = document.createElement('canvas').getContext('2d'); g.canvas.width = g.canvas.height = 80; const r = g.createRadialGradient(40, 40, 0, 40, 40, 40); r.addColorStop(0, '#fff'); r.addColorStop(.12, 'rgba(' + c + ',.95)'); r.addColorStop(.3, 'rgba(' + c + ',.36)'); r.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = r; g.fillRect(0, 0, 80, 80); return g.canvas; };
+  const blue = dotPic('140,186,255'), gold = dotPic('233,194,122');
+  const spot = (v, p) => { const d = sub(p, v.cam), z = dot(d, v.fw); return [W / 2 + (dot(d, v.ri) / z * v.foc + v.sh[0]) * H / 2, H / 2 - (dot(d, v.up) / z * v.foc + v.sh[1]) * H / 2]; };
+  let drawn = false;
+  function lights(v, a, g, show) {   // a: ともった割合, g: 金色になった割合
+    if (drawn) L.clearRect(0, 0, W, H); drawn = false; if (show < .01 || a <= 0) return; drawn = true;
+    const s0 = Math.min(1, H / 900) * (W < H ? .72 : 1); L.globalCompositeOperation = 'lighter';
+    for (const o of lamps) {
+      const u = (a * 1.12 - o.k) / .12; if (u <= 0) continue;
+      const [x, y] = spot(v, o.p);
+      if (u < 1) { const h = .16 * (1 - u) ** 2, t = 1 + h, p = spot(v, o.p.map(c => c * t)), q = spot(v, o.p.map(c => c * (t + .035))), r = L.createLinearGradient(q[0], q[1], p[0], p[1]); r.addColorStop(0, 'rgba(140,186,255,0)'); r.addColorStop(1, '#fff'); L.globalAlpha = show; L.strokeStyle = r; L.lineWidth = 1.6; L.beginPath(); L.moveTo(...q); L.lineTo(...p); L.stroke(); L.drawImage(blue, p[0] - 9, p[1] - 9, 18, 18); continue; }
+      const e = o.gold ? ease(clamp(g * 1.6 - o.g * .6)) : 0, s = 23 * s0 * (.8 + o.j * .4);
+      L.globalAlpha = show * (o.gold ? 1 - e : 1 - .5 * clamp(g * 2)); L.drawImage(blue, x - s / 2, y - s / 2, s, s);
+      if (e > 0) { const q = spot(v, o.p.map(c => c * (1 + .06 * e))), r = L.createLinearGradient(x, y, q[0], q[1]), S = 46 * s0 * e; r.addColorStop(0, 'rgba(233,194,122,.95)'); r.addColorStop(1, 'rgba(233,194,122,0)'); L.globalAlpha = show; L.strokeStyle = r; L.lineWidth = 2.6 * s0; L.beginPath(); L.moveTo(x, y); L.lineTo(...q); L.stroke(); L.drawImage(gold, x - S / 2, y - S / 2, S, S); }
+    }
+  }
+
+  /* ---- 1こま ---- */
+  const craft = $('.craft'), refs = sec.refs, c255 = $('.c255');
+  let cy = scrollY, raf = 0, last = 0, slow = 0, seen = 0;
+  function frame(now) {
     raf = 0;
-    cur += reduce ? (target - cur) : (target - cur) * 0.14;
-    if (Math.abs(target - cur) < 0.5) cur = target;
-    lit.style.strokeDashoffset = total - cur;
-    const p = lit.getPointAtLength(cur), q = lit.getPointAtLength(Math.min(total, cur + 2));
-    const still = Math.abs(q.y - p.y) < 0.01 && Math.abs(q.x - p.x) < 0.01;
-    const a = still ? 90 : Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-    mark.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) rotate(${a - 30}deg)`;
-    marks.forEach((m, i) => {
-      const on = cur >= m - 1;
-      evs[i].classList.toggle('lit', on);
-      if (dots[i]) dots[i].classList.toggle('on', on);
+    const dt = Math.min(100, now - last || 16); last = now;
+    const goal = scrollY; cy = reduce || Math.abs(goal - cy) > H * 6 ? goal : cy + (goal - cy) * (1 - Math.exp(-dt / 110)); if (Math.abs(goal - cy) < .4) cy = goal;
+    const moving = cy !== goal;
+    const prog = clamp((goal - refsBox[0]) / Math.max(1, refsBox[1] - refsBox[0])), a = clamp((prog - .02) / .5), g = clamp((prog - .6) / .22);
+    c255.textContent = Math.round(255 * clamp(a * 1.12)); refs.classList.toggle('wait', prog < .6);
+    const hy = clamp(cy / (H || 1), 0, 1.4), idle = reduce ? 0 : Math.sin(now / 5200) * 7;
+    craft.style.transform = `translate(${hy * W * .7}px, ${idle - Math.sin(hy * 2.2) * H * .2}px) rotate(${-10 + hy * 16}deg)`;
+    if (ready) {
+      const p = mix(cy), v = view(p);
+      gl.viewport(0, 0, gc.width, gc.height);
+      gl.uniform2f(U.R, gc.width, gc.height); gl.uniform1f(U.wide, W / H); gl.uniform1f(U.foc, v.foc); gl.uniform1f(U.t, reduce ? 0 : now / 1000); gl.uniform1f(U.chart, p[10]); gl.uniform1f(U.dim, p[11]);
+      gl.uniform3fv(U.cam, v.cam); gl.uniform3fv(U.fw, v.fw); gl.uniform3fv(U.ri, v.ri); gl.uniform3fv(U.up, v.up); gl.uniform3fv(U.sun, v.sun); gl.uniform2fv(U.sh, v.sh);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const near = clamp((p[10] - .55) / .4); lights(v, goal > refsBox[1] ? 1 : a, goal > refsBox[1] ? 1 : g, near * p[11]);
+      if (moving) { slow = slow * .9 + dt * .1; if (++seen > 25 && slow > 30 && scale > .5) { scale *= .8; seen = 0; slow = 16; size(); } }   // 重い端末では解像度を下げる
+    }
+    route();
+    if (moving) kick(); else if (!reduce && !document.hidden) setTimeout(kick, 40);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  /* ---- 弧の上を回る年表 ---- */
+  const year = sec.year, items = [...document.querySelectorAll('.events > li')], evs = items.filter(e => !e.classList.contains('qm')), q = $('.q b'), mark = $('.mark'), arc = $('.arc path'), arcG = $('.arc g');
+  const quarter = []; { let cur = ''; items.forEach(e => { if (e.classList.contains('qm')) cur = e.querySelector('b').textContent; else quarter.push(cur); }); }
+  let R = 1800, top0 = 0, step = .35, yTop = 0, yLen = 1;
+  if (reduce) year.classList.add('flat'); else year.style.height = evs.length * 88 + 60 + 'vh';
+  arcG.innerHTML = evs.map(() => '<circle r="3.5"/>').join('');
+  function build() {
+    yTop = year.getBoundingClientRect().top + scrollY; yLen = Math.max(1, year.offsetHeight - H);
+    const gap = Math.min(W * .86, 700); R = Math.max(1500, W * 1.35); step = 2 * Math.asin(gap / 2 / R); top0 = H * .765;   // 弧の頂点の高さ
+    arc.setAttribute('d', `M${W / 2 - R * Math.sin(.9)},${top0 + R * (1 - Math.cos(.9))} A${R},${R} 0 0 1 ${W / 2 + R * Math.sin(.9)},${top0 + R * (1 - Math.cos(.9))}`);
+    route.y = null;
+  }
+  function route() {
+    if (reduce) return;
+    const u = clamp((cy - yTop) / yLen); if (u === route.y) return; route.y = u;
+    const n = evs.length, raw = clamp(u * n - .5 + .0, 0, n - 1), i0 = Math.floor(raw), pos = i0 + ease(clamp((raw - i0 - .28) / .44));   // 一件ごとに少し止まる
+    evs.forEach((e, i) => {
+      const d = i - pos, a = d * step, x = R * Math.sin(a), y = top0 + R * (1 - Math.cos(a)), k = Math.abs(d), on = k < 2.6;
+      e.style.visibility = on ? 'visible' : 'hidden'; arcG.children[i].setAttribute('transform', `translate(${W / 2 + x} ${y})`); arcG.children[i].style.opacity = on ? 1 - k * .3 : 0;
+      if (on) { e.style.opacity = clamp(1 - k * .86, .1, 1); e.style.transform = `translate(calc(-50% + ${x}px), calc(-100% + ${y - H * .06}px)) rotate(${a}rad) scale(${1 - Math.min(k, 1) * .16})`; }
     });
-    if (cur !== target) raf = requestAnimationFrame(frame);
+    q.textContent = quarter[Math.round(pos)];
+    mark.style.transform = `translate(-50%, ${top0}px) translateY(-40%) rotate(${-30 + Math.sin(pos * Math.PI) * 10}deg)`;
   }
 
-  function onScroll(jump) {
-    if (total) {
-      const y = innerHeight * 0.58 - track.getBoundingClientRect().top;
-      target = lenAtY(Math.max(0, Math.min(h, y)));
-      if (jump === true) cur = target;
-      if (!raf) raf = requestAnimationFrame(frame);
-    }
-    if (!reduce) {
-      const p = Math.max(0, Math.min(900, -hero.getBoundingClientRect().top));
-      earth.style.transform = `translateY(${p * 0.14}px)`;
-    }
-  }
-
-  addEventListener('scroll', onScroll, {passive: true, capture: true});
-  addEventListener('resize', build);
-  if ('ResizeObserver' in window) new ResizeObserver(build).observe(track);
-  build();
-
-  document.getElementById('again').addEventListener('click', e => {
-    e.preventDefault();
-    scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
-  });
+  function relayout() { W = sky.clientWidth; H = sky.clientHeight; build(); measure(); if (ready) size(); kick(); }
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', relayout); document.addEventListener('visibilitychange', kick);
+  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe($('.figs')); document.querySelectorAll('.ev img').forEach(i => i.loading = 'eager');
+  gc.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; sky.classList.remove('on'); L.clearRect(0, 0, W, H); });
+  relayout(); load().catch(() => {});
+  $('#again').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 })();
 </script>
 </body>
